@@ -1,0 +1,18 @@
+{
+  "name": "OPE A1.2019 TIC · Junta de Andalucía",
+  "short_name": "OPE A1.2019",
+  "description": "Plataforma intensiva 30 días para el Cuerpo Superior Facultativo TIC (A1.2019) de la Junta de Andalucía.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#065f46",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
