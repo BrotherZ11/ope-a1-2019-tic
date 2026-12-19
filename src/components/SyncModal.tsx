@@ -85,7 +85,8 @@ export const SyncModal: React.FC<SyncModalProps> = ({
 
         if (encoded.charLength <= MAX_QR_URL_LENGTH) {
           setUrlTooBigForQr(false);
-          const dataUrl = await QRCode.toDataURL(encoded.url, {
+          const svg = await QRCode.toString(encoded.url, {
+            type: 'svg',
             width: 240,
             margin: 2,
             color: {
@@ -93,6 +94,7 @@ export const SyncModal: React.FC<SyncModalProps> = ({
               light: '#ffffff',
             },
           });
+          const dataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
           if (!cancelled) setQrDataUrl(dataUrl);
         } else {
           setUrlTooBigForQr(true);

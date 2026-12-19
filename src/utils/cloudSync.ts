@@ -376,10 +376,12 @@ async function gzipString(text: string): Promise<Uint8Array | null> {
     const encoder = new TextEncoder();
     const cs = new CompressionStream('gzip');
     const writer = cs.writable.getWriter();
-    await writer.write(encoder.encode(text));
-    await writer.close();
-    const response = new Response(cs.readable);
-    const buffer = await response.arrayBuffer();
+    const readPromise = new Response(cs.readable).arrayBuffer();
+    const writePromise = (async () => {
+      await writer.write(encoder.encode(text));
+      await writer.close();
+    })();
+    const [buffer] = await Promise.all([readPromise, writePromise]);
     return new Uint8Array(buffer);
   } catch {
     return null;
@@ -391,10 +393,13 @@ async function gunzipBytes(bytes: Uint8Array): Promise<string | null> {
   try {
     const ds = new DecompressionStream('gzip');
     const writer = ds.writable.getWriter();
-    await writer.write(bytes as unknown as BufferSource);
-    await writer.close();
-    const response = new Response(ds.readable);
-    return await response.text();
+    const readPromise = new Response(ds.readable).text();
+    const writePromise = (async () => {
+      await writer.write(bytes as unknown as BufferSource);
+      await writer.close();
+    })();
+    const [text] = await Promise.all([readPromise, writePromise]);
+    return text;
   } catch {
     return null;
   }
